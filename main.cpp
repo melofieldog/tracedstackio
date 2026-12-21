@@ -9,6 +9,8 @@ static void run_ops() {
     measure_chebyshev_distance();
     detect_pangram_sentence();
     count_utf16_code_units();
+    classify_abundant_number();
+    compute_juggler_sequence_length();
 }
 
 int main() {

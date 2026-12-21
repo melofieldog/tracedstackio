@@ -53,3 +53,29 @@ void count_utf16_code_units() {
     int result = units * 10 + surrogate_pairs;
     (void)result;
 }
+
+void classify_abundant_number() {
+    int n = 945;
+    int divisor_sum = 0;
+    for (int d = 1; d < n; ++d) {
+        if (n % d == 0) divisor_sum += d;
+    }
+    bool abundant = divisor_sum > n;
+    int abundance = divisor_sum - n;
+    (void)abundant;
+    (void)abundance;
+}
+
+void compute_juggler_sequence_length() {
+    long long n = 37;
+    int steps = 0;
+    while (n != 1 && steps < 100) {
+        double root = static_cast<double>(n);
+        for (int i = 0; i < 40; ++i) root = 0.5 * (root + static_cast<double>(n) / root);
+        long long floor_root = static_cast<long long>(root + 1e-9);
+        if ((floor_root + 1) * (floor_root + 1) <= n) ++floor_root;
+        n = (n % 2 == 0) ? floor_root : floor_root * n;
+        ++steps;
+    }
+    (void)steps;
+}

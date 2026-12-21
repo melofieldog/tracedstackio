@@ -8,5 +8,7 @@ void count_leading_zero_bits();
 void measure_chebyshev_distance();
 void detect_pangram_sentence();
 void count_utf16_code_units();
+void classify_abundant_number();
+void compute_juggler_sequence_length();
 
 #endif
