@@ -1,0 +1,55 @@
+#include "subtle_fjord.hh"
+
+void count_leading_zero_bits() {
+    unsigned int value = 0x00013F00u;
+    int zeros = 0;
+    for (int bit = 31; bit >= 0; --bit) {
+        if ((value >> bit) & 1u) {
+            break;
+        }
+        ++zeros;
+    }
+    int result = zeros;
+    (void)result;
+}
+
+void measure_chebyshev_distance() {
+    int ax = -4, ay = 7;
+    int bx = 9, by = -2;
+    int dx = ax - bx;
+    int dy = ay - by;
+    dx = dx < 0 ? -dx : dx;
+    dy = dy < 0 ? -dy : dy;
+    int result = dx > dy ? dx : dy;
+    (void)result;
+}
+
+void detect_pangram_sentence() {
+    std::string sentence = "Sphinx of black quartz, judge my vow.";
+    unsigned int mask = 0;
+    for (char c : sentence) {
+        if (c >= 'A' && c <= 'Z') c = static_cast<char>(c + 32);
+        if (c >= 'a' && c <= 'z') mask |= 1u << (c - 'a');
+    }
+    bool pangram = (mask == (1u << 26) - 1u);
+    int covered = 0;
+    for (int b = 0; b < 26; ++b) covered += static_cast<int>((mask >> b) & 1u);
+    (void)pangram;
+    (void)covered;
+}
+
+void count_utf16_code_units() {
+    unsigned int codepoints[4] = {0x41u, 0x7FFu, 0x10000u, 0x1F4A9u};
+    int units = 0;
+    int surrogate_pairs = 0;
+    for (unsigned int cp : codepoints) {
+        if (cp >= 0x10000u) {
+            units += 2;
+            ++surrogate_pairs;
+        } else {
+            units += 1;
+        }
+    }
+    int result = units * 10 + surrogate_pairs;
+    (void)result;
+}

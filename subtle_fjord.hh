@@ -1,0 +1,12 @@
+#ifndef SUBTLE_FJORD_H
+#define SUBTLE_FJORD_H
+
+#include <string>
+#include <vector>
+
+void count_leading_zero_bits();
+void measure_chebyshev_distance();
+void detect_pangram_sentence();
+void count_utf16_code_units();
+
+#endif
