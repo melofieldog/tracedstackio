@@ -99,3 +99,30 @@ void simulate_langton_ant() {
     int result = black_cells * 1000 + turns_right;
     (void)result;
 }
+
+void encode_zigzag_signed() {
+    int values[6] = {0, -1, 1, -2, 2, -123};
+    unsigned int encoded[6];
+    for (int i = 0; i < 6; ++i) {
+        unsigned int magnitude = values[i] < 0 ? static_cast<unsigned int>(-(values[i] + 1)) * 2u + 1u
+                                               : static_cast<unsigned int>(values[i]) * 2u;
+        encoded[i] = magnitude;
+    }
+    unsigned int sum = 0u;
+    for (int i = 0; i < 6; ++i) sum += encoded[i];
+    unsigned int result = sum;
+    (void)result;
+}
+
+void reflect_point_across_diagonal() {
+    int points[3][2] = {{2, 5}, {-3, 8}, {4, 4}};
+    int checksum = 0;
+    for (int i = 0; i < 3; ++i) {
+        int rx = points[i][1];
+        int ry = points[i][0];
+        bool on_diagonal = rx == points[i][0];
+        checksum += rx * 10 + ry + (on_diagonal ? 1 : 0);
+    }
+    int result = checksum;
+    (void)result;
+}

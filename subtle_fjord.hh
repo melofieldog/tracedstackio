@@ -11,5 +11,7 @@ void classify_abundant_number();
 void compute_juggler_sequence_length();
 void count_utf16_code_units();
 void simulate_langton_ant();
+void encode_zigzag_signed();
+void reflect_point_across_diagonal();
 
 #endif

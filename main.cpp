@@ -12,6 +12,8 @@ static void run_ops() {
     compute_juggler_sequence_length();
     count_utf16_code_units();
     simulate_langton_ant();
+    encode_zigzag_signed();
+    reflect_point_across_diagonal();
 }
 
 int main() {
