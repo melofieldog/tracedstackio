@@ -13,5 +13,7 @@ void count_utf16_code_units();
 void simulate_langton_ant();
 void encode_zigzag_signed();
 void reflect_point_across_diagonal();
+void measure_look_and_say_length();
+void find_mode_value();
 
 #endif

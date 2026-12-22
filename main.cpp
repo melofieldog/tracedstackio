@@ -14,6 +14,8 @@ static void run_ops() {
     simulate_langton_ant();
     encode_zigzag_signed();
     reflect_point_across_diagonal();
+    measure_look_and_say_length();
+    find_mode_value();
 }
 
 int main() {

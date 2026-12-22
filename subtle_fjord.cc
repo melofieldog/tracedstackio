@@ -126,3 +126,38 @@ void reflect_point_across_diagonal() {
     int result = checksum;
     (void)result;
 }
+
+void measure_look_and_say_length() {
+    std::string term = "1";
+    std::vector<std::size_t> lengths;
+    for (int generation = 0; generation < 15; ++generation) {
+        std::string next;
+        std::size_t i = 0;
+        while (i < term.size()) {
+            std::size_t j = i;
+            while (j < term.size() && term[j] == term[i]) ++j;
+            next += std::to_string(j - i);
+            next += term[i];
+            i = j;
+        }
+        term = next;
+        lengths.push_back(term.size());
+    }
+    std::size_t final_length = lengths.back();
+    (void)final_length;
+}
+
+void find_mode_value() {
+    int data[12] = {3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5, 8};
+    int best_value = data[0], best_count = 0;
+    for (int candidate : data) {
+        int count = 0;
+        for (int v : data) count += (v == candidate);
+        if (count > best_count || (count == best_count && candidate < best_value)) {
+            best_count = count;
+            best_value = candidate;
+        }
+    }
+    (void)best_value;
+    (void)best_count;
+}
