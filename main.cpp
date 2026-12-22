@@ -10,6 +10,8 @@ static void run_ops() {
     detect_pangram_sentence();
     classify_abundant_number();
     compute_juggler_sequence_length();
+    count_utf16_code_units();
+    simulate_langton_ant();
 }
 
 int main() {
