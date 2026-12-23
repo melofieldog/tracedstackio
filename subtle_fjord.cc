@@ -38,18 +38,6 @@ void detect_pangram_sentence() {
     (void)covered;
 }
 
-void classify_abundant_number() {
-    int n = 945;
-    int divisor_sum = 0;
-    for (int d = 1; d < n; ++d) {
-        if (n % d == 0) divisor_sum += d;
-    }
-    bool abundant = divisor_sum > n;
-    int abundance = divisor_sum - n;
-    (void)abundant;
-    (void)abundance;
-}
-
 void compute_juggler_sequence_length() {
     long long n = 37;
     int steps = 0;

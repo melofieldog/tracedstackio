@@ -7,7 +7,6 @@
 void count_leading_zero_bits();
 void measure_chebyshev_distance();
 void detect_pangram_sentence();
-void classify_abundant_number();
 void compute_juggler_sequence_length();
 void simulate_langton_ant();
 void encode_zigzag_signed();
