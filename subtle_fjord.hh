@@ -12,7 +12,6 @@ void simulate_langton_ant();
 void encode_zigzag_signed();
 void measure_look_and_say_length();
 void find_mode_value();
-void count_utf16_code_units();
 void classify_abundant_number();
 
 #endif
