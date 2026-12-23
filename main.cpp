@@ -13,6 +13,8 @@ static void run_ops() {
     encode_zigzag_signed();
     measure_look_and_say_length();
     find_mode_value();
+    count_utf16_code_units();
+    classify_abundant_number();
 }
 
 int main() {

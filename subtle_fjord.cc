@@ -120,3 +120,31 @@ void find_mode_value() {
     (void)best_value;
     (void)best_count;
 }
+
+void count_utf16_code_units() {
+    unsigned int codepoints[4] = {0x41u, 0x7FFu, 0x10000u, 0x1F4A9u};
+    int units = 0;
+    int surrogate_pairs = 0;
+    for (unsigned int cp : codepoints) {
+        if (cp >= 0x10000u) {
+            units += 2;
+            ++surrogate_pairs;
+        } else {
+            units += 1;
+        }
+    }
+    int result = units * 10 + surrogate_pairs;
+    (void)result;
+}
+
+void classify_abundant_number() {
+    int n = 945;
+    int divisor_sum = 0;
+    for (int d = 1; d < n; ++d) {
+        if (n % d == 0) divisor_sum += d;
+    }
+    bool abundant = divisor_sum > n;
+    int abundance = divisor_sum - n;
+    (void)abundant;
+    (void)abundance;
+}
