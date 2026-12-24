@@ -161,3 +161,38 @@ void reflect_point_across_diagonal() {
     int result = checksum;
     (void)result;
 }
+
+void test_circle_contains_circle() {
+    long long outer[3] = {0, 0, 10};
+    long long inners[3][3] = {{1, 1, 3}, {8, 0, 3}, {0, 0, 10}};
+    int contained = 0;
+    for (int i = 0; i < 3; ++i) {
+        long long dx = inners[i][0] - outer[0];
+        long long dy = inners[i][1] - outer[1];
+        long long gap = outer[2] - inners[i][2];
+        if (gap >= 0 && dx * dx + dy * dy <= gap * gap) {
+            ++contained;
+        }
+    }
+    int result = contained;
+    (void)result;
+}
+
+void check_hamming_codeword_distance() {
+    std::vector<unsigned int> codewords;
+    for (unsigned int data = 0; data < 16u; ++data) {
+        unsigned int d1 = (data >> 3) & 1u, d2 = (data >> 2) & 1u, d3 = (data >> 1) & 1u, d4 = data & 1u;
+        codewords.push_back(((d1 ^ d2 ^ d4) << 6) | ((d1 ^ d3 ^ d4) << 5) | (d1 << 4) |
+                            ((d2 ^ d3 ^ d4) << 3) | (d2 << 2) | (d3 << 1) | d4);
+    }
+    int minimum = 7;
+    for (std::size_t i = 0; i < codewords.size(); ++i) {
+        for (std::size_t j = i + 1; j < codewords.size(); ++j) {
+            int distance = 0;
+            for (unsigned int d = codewords[i] ^ codewords[j]; d != 0u; d &= d - 1u) ++distance;
+            minimum = distance < minimum ? distance : minimum;
+        }
+    }
+    int result = minimum;
+    (void)result;
+}

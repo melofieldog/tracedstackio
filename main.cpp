@@ -16,6 +16,8 @@ static void run_ops() {
     classify_abundant_number();
     count_utf16_code_units();
     reflect_point_across_diagonal();
+    test_circle_contains_circle();
+    check_hamming_codeword_distance();
 }
 
 int main() {

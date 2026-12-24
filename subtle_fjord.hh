@@ -15,5 +15,7 @@ void find_mode_value();
 void classify_abundant_number();
 void count_utf16_code_units();
 void reflect_point_across_diagonal();
+void test_circle_contains_circle();
+void check_hamming_codeword_distance();
 
 #endif
