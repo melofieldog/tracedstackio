@@ -18,6 +18,8 @@ static void run_ops() {
     reflect_point_across_diagonal();
     test_circle_contains_circle();
     check_hamming_codeword_distance();
+    longest_palindromic_subsequence_dp();
+    count_battleships_on_board();
 }
 
 int main() {

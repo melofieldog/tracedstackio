@@ -196,3 +196,33 @@ void check_hamming_codeword_distance() {
     int result = minimum;
     (void)result;
 }
+
+void longest_palindromic_subsequence_dp() {
+    std::string s = "bbbab";
+    const std::size_t n = s.size();
+    std::vector<std::vector<int>> dp(n, std::vector<int>(n, 0));
+    for (std::size_t i = 0; i < n; ++i) dp[i][i] = 1;
+    for (std::size_t len = 2; len <= n; ++len) {
+        for (std::size_t i = 0; i + len <= n; ++i) {
+            std::size_t j = i + len - 1;
+            if (s[i] == s[j]) dp[i][j] = (len == 2 ? 0 : dp[i + 1][j - 1]) + 2;
+            else dp[i][j] = dp[i + 1][j] > dp[i][j - 1] ? dp[i + 1][j] : dp[i][j - 1];
+        }
+    }
+    int lps = dp[0][n - 1];
+    (void)lps;
+}
+
+void count_battleships_on_board() {
+    std::vector<std::string> board = {"X..X", "...X", "...X", "X..."};
+    int ships = 0;
+    for (std::size_t r = 0; r < board.size(); ++r)
+        for (std::size_t c = 0; c < board[r].size(); ++c) {
+            if (board[r][c] != 'X') continue;
+            bool from_top = r > 0 && board[r - 1][c] == 'X';
+            bool from_left = c > 0 && board[r][c - 1] == 'X';
+            if (!from_top && !from_left) ships++;
+        }
+    int result = ships;
+    (void)result;
+}

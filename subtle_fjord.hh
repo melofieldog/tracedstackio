@@ -17,5 +17,7 @@ void count_utf16_code_units();
 void reflect_point_across_diagonal();
 void test_circle_contains_circle();
 void check_hamming_codeword_distance();
+void longest_palindromic_subsequence_dp();
+void count_battleships_on_board();
 
 #endif
