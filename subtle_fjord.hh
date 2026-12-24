@@ -13,5 +13,7 @@ void encode_zigzag_signed();
 void measure_look_and_say_length();
 void find_mode_value();
 void classify_abundant_number();
+void count_utf16_code_units();
+void reflect_point_across_diagonal();
 
 #endif

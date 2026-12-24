@@ -132,3 +132,32 @@ void classify_abundant_number() {
     (void)abundant;
     (void)abundance;
 }
+
+void count_utf16_code_units() {
+    unsigned int codepoints[4] = {0x41u, 0x7FFu, 0x10000u, 0x1F4A9u};
+    int units = 0;
+    int surrogate_pairs = 0;
+    for (unsigned int cp : codepoints) {
+        if (cp >= 0x10000u) {
+            units += 2;
+            ++surrogate_pairs;
+        } else {
+            units += 1;
+        }
+    }
+    int result = units * 10 + surrogate_pairs;
+    (void)result;
+}
+
+void reflect_point_across_diagonal() {
+    int points[3][2] = {{2, 5}, {-3, 8}, {4, 4}};
+    int checksum = 0;
+    for (int i = 0; i < 3; ++i) {
+        int rx = points[i][1];
+        int ry = points[i][0];
+        bool on_diagonal = rx == points[i][0];
+        checksum += rx * 10 + ry + (on_diagonal ? 1 : 0);
+    }
+    int result = checksum;
+    (void)result;
+}

@@ -14,6 +14,8 @@ static void run_ops() {
     measure_look_and_say_length();
     find_mode_value();
     classify_abundant_number();
+    count_utf16_code_units();
+    reflect_point_across_diagonal();
 }
 
 int main() {
