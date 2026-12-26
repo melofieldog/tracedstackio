@@ -20,6 +20,8 @@ static void run_ops() {
     check_hamming_codeword_distance();
     longest_palindromic_subsequence_dp();
     count_battleships_on_board();
+    round_up_power_of_two();
+    sieve_primes_up_to_limit();
 }
 
 int main() {

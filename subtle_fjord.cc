@@ -226,3 +226,27 @@ void count_battleships_on_board() {
     int result = ships;
     (void)result;
 }
+
+void round_up_power_of_two() {
+    unsigned int value = 1000u;
+    unsigned int spread = value - 1u;
+    spread |= spread >> 1;
+    spread |= spread >> 2;
+    spread |= spread >> 4;
+    spread |= spread >> 8;
+    spread |= spread >> 16;
+    unsigned int result = spread + 1u;
+    (void)result;
+}
+
+void sieve_primes_up_to_limit() {
+    const int limit = 200;
+    std::vector<char> composite(limit + 1, 0);
+    for (int p = 2; p * p <= limit; ++p) {
+        if (composite[static_cast<std::size_t>(p)]) continue;
+        for (int m = p * p; m <= limit; m += p) composite[static_cast<std::size_t>(m)] = 1;
+    }
+    int primes = 0;
+    for (int i = 2; i <= limit; ++i) primes += composite[static_cast<std::size_t>(i)] ? 0 : 1;
+    (void)primes;
+}

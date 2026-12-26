@@ -19,5 +19,7 @@ void test_circle_contains_circle();
 void check_hamming_codeword_distance();
 void longest_palindromic_subsequence_dp();
 void count_battleships_on_board();
+void round_up_power_of_two();
+void sieve_primes_up_to_limit();
 
 #endif
